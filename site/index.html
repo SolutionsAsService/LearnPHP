@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn PHP</title>
+<meta name="description" content="A short, runnable introduction to PHP: features, syntax, benefits and examples.">
+<link rel="canonical" href="https://learnphp.shadw.app/">
+<meta property="og:title" content="Learn PHP">
+<meta property="og:description" content="A short, runnable introduction to PHP: features, syntax, benefits and examples.">
+<meta property="og:url" content="https://learnphp.shadw.app/">
+<meta property="og:image" content="https://learnphp.shadw.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5f63a6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="p-index">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span aria-hidden="true">&lt;?</span>Learn PHP</a>
+<nav aria-label="Main"><ul><li><a class="t-features" href="features.html">Features</a></li><li><a class="t-syntax" href="syntax.html">Syntax</a></li><li><a class="t-benefits" href="benefits.html">Benefits</a></li><li><a class="t-examples" href="examples.html">Examples</a></li><li><a class="t-contact" href="contact.html">Contact</a></li></ul></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="wrap">
+<h1>PHP runs on the server. <em>You get the result.</em></h1>
+<div class="flow" role="img" aria-label="The file hello.php contains &lt;?php echo &quot;Hello, World!&quot;; PHP runs it on the server. The browser receives the text Hello, World!">
+<div class="file"><span class="cap">hello.php</span><code><span class="d"><span class="d">&lt;?php</span>
+<span class="k">echo</span> <span class="s">&quot;Hello, World!&quot;</span><span class="k">;</span></span></code></div>
+<div class="engine"><span>PHP runs</span></div>
+<div class="got"><span class="cap">browser gets</span><code>Hello, World!</code></div>
+</div>
+<ul class="tiles"><li><a class="tile t-features" href="features.html"><b>PDO</b><strong>Features</strong><small>7 of them: open source, cross-platform, databases</small></a></li><li><a class="tile t-syntax" href="syntax.html"><b>$x;</b><strong>Syntax</strong><small>Tags, echo, semicolons, $variables</small></a></li><li><a class="tile t-benefits" href="benefits.html"><b>&lt;?</b><strong>Benefits</strong><small>5 reasons: easy, flexible, scalable</small></a></li><li><a class="tile t-examples" href="examples.html"><b>[ ]</b><strong>Examples</strong><small>3 programs: dates, forms, loops</small></a></li><li><a class="tile t-contact" href="contact.html"><b>?&gt;</b><strong>Ask us</strong><small>Questions and topic ideas</small></a></li></ul>
+</div></section>
+<section class="band"><div class="wrap prose">
+<h2>The browser never sees your code</h2>
+<p>PHP is a server-side scripting language for the web. The server runs the file and sends back what it printed: here <code>Hello, World!</code>, without the <code>echo</code> line that made it.</p>
+<p>PHP originally stood for Personal Home Page. Today the name means "PHP: Hypertext Preprocessor". Rasmus Lerdorf created it in 1994.</p>
+<figure class="code"><figcaption>hello.php</figcaption><pre tabindex="0" role="region" aria-label="hello.php source"><code><span class="d"><span class="d">&lt;?php</span>
+<span class="k">echo</span> <span class="s">&quot;Hello, World!&quot;</span><span class="k">;</span></span></code></pre><div class="out"><p>Output of <code>php hello.php</code></p><pre tabindex="0" role="region" aria-label="Output of hello.php"><code>Hello, World!</code></pre></div></figure>
+</div></section>
+</main>
+<footer><div class="wrap"><p>Learn PHP. MIT License. <a href="https://github.com/SolutionsAsService/LearnPHP">Source on GitHub</a></p></div></footer>
+</body>
+</html>

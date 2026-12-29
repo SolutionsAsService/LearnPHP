@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syntax | Learn PHP</title>
+<meta name="description" content="PHP tags, echo, variables and three rules to remember.">
+<link rel="canonical" href="https://learnphp.shadw.app/syntax">
+<meta property="og:title" content="Syntax | Learn PHP">
+<meta property="og:description" content="PHP tags, echo, variables and three rules to remember.">
+<meta property="og:url" content="https://learnphp.shadw.app/syntax">
+<meta property="og:image" content="https://learnphp.shadw.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5f63a6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="p-syntax">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span aria-hidden="true">&lt;?</span>Learn PHP</a>
+<nav aria-label="Main"><ul><li><a class="t-features" href="features.html">Features</a></li><li><a class="t-syntax" href="syntax.html" aria-current="page">Syntax</a></li><li><a class="t-benefits" href="benefits.html">Benefits</a></li><li><a class="t-examples" href="examples.html">Examples</a></li><li><a class="t-contact" href="contact.html">Contact</a></li></ul></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="head"><div class="wrap"><h1><span class="num" aria-hidden="true">02</span>Basic Syntax of PHP</h1><p>PHP code runs on the server, and the browser receives plain HTML.</p></div></section><section class="band"><div class="wrap prose"><h2>A first script</h2><p>Here is a simple PHP script:</p><figure class="code"><figcaption>hello.php</figcaption><pre tabindex="0" role="region" aria-label="hello.php source"><code><span class="d"><span class="d">&lt;?php</span>
+<span class="k">echo</span> <span class="s">&quot;Hello, World!&quot;</span><span class="k">;</span></span></code></pre><div class="out"><p>Output of <code>php hello.php</code></p><pre tabindex="0" role="region" aria-label="Output of hello.php"><code>Hello, World!</code></pre></div></figure>
+<p>PHP scripts are enclosed in <code>&lt;?php</code> and <code>?&gt;</code> tags. The <code>echo</code> statement is used to output text to the browser. A file that contains only PHP may leave the closing tag off.</p>
+<h2>Three rules to remember</h2><ol><li>Simple statements end with a semicolon; blocks in <code>{ }</code> do not need one.</li><li>Variable names start with a dollar sign, such as <code>$name</code>.</li><li>Function and keyword names are not case sensitive, but variable names are.</li></ol>
+<h2>Why did my browser download the .php file?</h2>
+<p>Because nothing ran it. A server without PHP treats <code>index.php</code> as any other file and sends the source as it is, and the browser usually offers to save it (or shows the source). Run the file through PHP (for a quick local test, <code>php -S localhost:8000</code> in its folder) or host it somewhere that runs PHP. Hosts that serve only static files cannot.</p></div></section>
+</main>
+<footer><div class="wrap"><p>Learn PHP. MIT License. <a href="https://github.com/SolutionsAsService/LearnPHP">Source on GitHub</a></p></div></footer>
+</body>
+</html>

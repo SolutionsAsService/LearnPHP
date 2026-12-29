@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Learn PHP</title>
+<meta name="description" content="Ask a question about PHP or suggest a topic.">
+<link rel="canonical" href="https://learnphp.shadw.app/contact">
+<meta property="og:title" content="Contact | Learn PHP">
+<meta property="og:description" content="Ask a question about PHP or suggest a topic.">
+<meta property="og:url" content="https://learnphp.shadw.app/contact">
+<meta property="og:image" content="https://learnphp.shadw.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5f63a6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="p-contact">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span aria-hidden="true">&lt;?</span>Learn PHP</a>
+<nav aria-label="Main"><ul><li><a class="t-features" href="features.html">Features</a></li><li><a class="t-syntax" href="syntax.html">Syntax</a></li><li><a class="t-benefits" href="benefits.html">Benefits</a></li><li><a class="t-examples" href="examples.html">Examples</a></li><li><a class="t-contact" href="contact.html" aria-current="page">Contact</a></li></ul></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="head"><div class="wrap"><h1><span class="num" aria-hidden="true">05</span>Contact Us</h1><p>Ask a question or suggest a topic. Both fields are required.</p></div></section><section class="band"><div class="wrap narrow">
+<p>This site has no server behind it, so your message is sent as a public issue on GitHub. You need a GitHub account, and you press the final submit button there. Do not include private details.</p>
+<div class="notice" id="status" role="status" hidden></div>
+<form id="ask" action="https://github.com/SolutionsAsService/LearnPHP/issues/new" method="get" target="_blank" rel="noopener" novalidate>
+<div class="field"><label for="title">Subject</label><input id="title" name="title" type="text" maxlength="120" required aria-describedby="title-err"><p class="err" id="title-err" hidden>Add a subject.</p></div>
+<div class="field"><label for="body">Message</label><textarea id="body" name="body" rows="6" maxlength="4000" required aria-describedby="body-err"></textarea><p class="err" id="body-err" hidden>Write at least 10 characters.</p></div>
+<button class="btn" type="submit">Continue on GitHub</button>
+</form>
+<p><a class="plain" href="https://github.com/SolutionsAsService/LearnPHP/issues">Read the issues others have opened</a></p>
+</div></section>
+<script src="contact.js" defer></script>
+</main>
+<footer><div class="wrap"><p>Learn PHP. MIT License. <a href="https://github.com/SolutionsAsService/LearnPHP">Source on GitHub</a></p></div></footer>
+</body>
+</html>

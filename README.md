@@ -1,32 +1,30 @@
 # Learn PHP
 
-A small Laravel 13 site that teaches the basics of PHP: home, features, syntax, benefits, examples and a working contact form.
+A short introduction to PHP: features, syntax, benefits, examples and a contact page.
 
-## Run it
+Live: https://learnphp.shadw.app
 
-Requires PHP 8.3+ and the installed `vendor/` directory (`composer install` on a fresh clone).
+## Why it is static
 
-```
-cp .env.example .env && php artisan key:generate   # first time only
-touch database/database.sqlite
-php artisan migrate
-php artisan serve
-```
+PHP only runs on a PHP server. On a static host a `.php` file is sent as it is, so the browser downloads it.
+This site is therefore plain HTML, CSS and a little JavaScript, already built in `site/`. No build step runs on the host.
 
-Open http://127.0.0.1:8000. Contact messages are stored in the `contact_messages` SQLite table.
+## Edit
 
-## Test
+Change `_src/build.py` (all page text) or `site/styles.css`, then:
 
 ```
-php artisan test
+python _src/build.py
 ```
 
-## Layout
+The code samples are in `_src/examples/`; each `.out` file is what `php <file>` printed.
 
-- `routes/web.php`: the six pages plus `POST /contact`.
-- `app/Http/Controllers`, `app/Http/Requests/ContactRequest.php`, `app/Models/ContactMessage.php`.
-- `resources/views`: `components/layout` and friends, `pages/*`, `errors/404`.
-- `resources/examples/*.php` are the code samples; the matching `*.out` files are what `php <file>` printed. Regenerate with `php resources/examples/loop.php > resources/examples/loop.out`.
-- `public/styles.css` and `public/app.js`: plain CSS and a small menu script, no build step.
+## Contact form
+
+There is no backend. The form opens a prefilled public issue on this repository.
+
+## Older versions
+
+The Laravel version is on the `legacy-2026-12-28` branch.
 
 See `CONTRIBUTING.md` and `LICENSE`.

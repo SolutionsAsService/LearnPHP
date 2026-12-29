@@ -1,48 +1,36 @@
-# Design log: Learn PHP (Laravel redo)
+# Design log: Learn PHP static rebuild (2026-12-28)
 
-**Honesty note: the panel was not real.** No sub-agents were available. The "round" below is one author reading the seats' doctrine against measurements. It is not an independent panel, and S2/S3 are NOT met. Budgeted run: one design pass, one panel round. Not recorded in the ledger (`import_log.py` not run). No graph tooling used; no `pick_panel.py` run; seats not briefed from `seats/`.
+A lean, one-round DADA run. It is **not complete** by the skill's rules: see "Not done".
 
 ## Traversal Plan
-- Brief: rebuild a six-page plain-PHP site as Laravel. Mode: Adaptive (learners). Run type: Full (redo). Bound: "ONE design pass, ONE panel round".
-- Seed: Stance, Rules and Breaker labels were not copied from the graph (anchor-graph.md not read, budget). Anchor Ledger below is therefore informal.
-- Pages (R0 inventory): / , /features, /syntax, /benefits, /examples, /contact (+errors, +success states), /404, menu open and closed. R0 defects: nav inside main, broken include path, missing script.js.
-- Palette source: PHP's own syntax-highlight colours (php.ini highlight.keyword green, default blue, string red, comment orange) plus php.net purple. One hue per page (features green, syntax blue, benefits orange, examples red, contact purple). Light and dark-slab variants.
+- Brief: the deployed site downloaded instead of rendering; redo it as a static multi-page site.
+- Mode: Adaptive (learners). Run type: Full. Cost: lean.
+- Inventory: index, features, syntax, benefits, examples, contact, 404, contact error / sent / popup-blocked states.
+- Cause (R0, measured with curl): the Vercel deployment returned raw PHP source as `application/x-httpd-php`. The repo's later Laravel app needs a PHP server too. `learnphp.shadw.app` returned 502.
+- Palette: php.ini `highlight.*` roles, one hue per page; grounds from the phpinfo() table. Purple darkened to #5f63a6 for contrast. Min pairwise dE76 36.6; white on the hues 5.6 to 12.2:1. Light only.
 
-## Frontier
-| Candidate | Status |
-|---|---|
-| Hero as a PHP array whose rows are the page links | TAKEN M1 |
-| Per-page wash and accent from the palette | TAKEN M2 |
-| Dark-mode theme for body | DEFERRED (hero and header already dark; budget) |
-| Directional ΔE and contrast re-check after every edit | DEFERRED beyond final run |
+## Move M1 (BREAK): the landing is one request through PHP
+Source file, "PHP runs", what the browser gets, then one tile per page. Advanced pole: the hero is the fact that broke the old deploy. Acceptable pole: five plain links, 56px or taller.
+Rejected: a card grid with no claim; keeping the PHP-array listing (needs a second reading to see the rows are links).
 
-## M1 Hero listing (BREAK: the landing is source code, not a banner)
-Depends: none. Advanced pole: the site's subject drawn as its own syntax, each row a link coloured by page. Acceptable pole: plain rows, 48px targets, labelled links. Alternatives rejected: card grid (six cards is not a form); illustration (carries no fact). Fence: first-screen rule. Measured at 390x844: listing bottom about 580px, no sideways scroll. First attempt wrapped values onto two lines at 15px; fixed to 13px nowrap.
-
-## M2 Zoned grounds
-Night slab for header, hero and footer; tinted wash per page via `body.p-<page>`. Hues stay constant across zones.
-
-## Panel (single author, not real), WHOLE round 1
-| Seat (doctrine) | Observed | Verdict |
-|---|---|---|
-| Krug (usability) | five links visible on first screen, rows labelled | PASS |
-| Inclusion (Mace) | skip link, landmarks, focus ring, aria-current, errors announced via role=alert | PASS |
-| Cairo (measurement) | grader below, all zero | PASS |
-| Debord (claims) | every printed output came from the php CLI | PASS |
-
+## Panel, round 1 (one agent per seat; reports not kept in the repo)
 #### Resolutions, round 1
-| Cairo: input font-size reported under 16 on /contact | ADAPT: my `font:` shorthand with `inherit` was invalid CSS and was dropped; replaced with longhands, now 0 |
-| Krug: hero rows wrapped to two lines | ADAPT: 13px nowrap on phones |
+| Finding | Resolution |
+|---|---|
+| Krug: tiles read as statistics | ADAPT: link arrow, then code tokens replaced the large counts |
+| Mace: ink on the purple band about 4.4:1 | ADAPT: #5f63a6 with white text |
+| Mace: scrollable code blocks unnamed | ADAPT: role=region and aria-label |
+| Mace: aria-invalid and focus unverified | OVERRULE (premise refuted: contact.js sets both) |
+| Cairo: hero file lacked `<?php` | ADAPT |
+| Cairo: semicolon rule too absolute | ADAPT |
+| Cairo: `int` and `:` miscoloured | ADAPT |
+| Cairo: "offers to save it" too absolute | ADAPT |
+| Debord: counts outshout the demonstration | ADAPT: code tokens |
+| Debord: brochure paragraph after the hero | ADAPT: replaced with what the flow shows |
+| Debord: outputs described as run for this build | ADAPT: "recorded"; php is not installed here, so not re-run |
 
-## S4 push
-Hero font and spacing tightened once (15px to 13px on phone); measured: docH 1365 to 1349, rows single-line.
+## Measured at the final state (Chrome, 1280x800 and 375x812)
+All seven pages: sideways overflow 0, non-inline controls under 44px 0, text under 12px 0, console errors 0. Tiles bottom edge 502px and 569px. Contact submit was stubbed; nothing was sent to GitHub.
 
-## Final measurements (after last edit, grader at 390x844 touch)
-All seven pages: overflowX 0, smallTargets 0, tinyText 0, inputsUnder16 0; statuses 200 x6, 404. h1 bottom: / 115, features 133, syntax 133, benefits 133, examples 170, contact 133, 404 133. States (own probe): menu closed/open, contact errors, contact success: overflow 0, targets under 44px 0, text under 12px 0.
-Palette (computed): min pairwise ΔE76 light 35.4, dark 30.0; min contrast vs ground light 5.49, dark 6.20. Hue is paired with label and position, never alone.
-
-## Compliance Check
-Not met: real panel, S2, S3, seed labels, Shadw/Vercel files (this is a Laravel app, which is not a static site; not added), ledger import. Mobile Floor measured at final state; R0 of the old site not measured (it was removed).
-
-## Carry-forward
-- `font: 16px/1.4 inherit` is invalid (inherit cannot stand for the family) and drops the whole declaration; the grader caught it.
+## Not done
+Second panel round (fixes above are measured, not re-judged), Marinetti and Holmes seats, anchor graph labels and ledger, S4 push, ledger import, dark theme, check on a real phone, live deploy check.

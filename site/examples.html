@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples | Learn PHP</title>
+<meta name="description" content="Three small PHP programs and their recorded output.">
+<link rel="canonical" href="https://learnphp.shadw.app/examples">
+<meta property="og:title" content="Examples | Learn PHP">
+<meta property="og:description" content="Three small PHP programs and their recorded output.">
+<meta property="og:url" content="https://learnphp.shadw.app/examples">
+<meta property="og:image" content="https://learnphp.shadw.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5f63a6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="p-examples">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span aria-hidden="true">&lt;?</span>Learn PHP</a>
+<nav aria-label="Main"><ul><li><a class="t-features" href="features.html">Features</a></li><li><a class="t-syntax" href="syntax.html">Syntax</a></li><li><a class="t-benefits" href="benefits.html">Benefits</a></li><li><a class="t-examples" href="examples.html" aria-current="page">Examples</a></li><li><a class="t-contact" href="contact.html">Contact</a></li></ul></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="head"><div class="wrap"><h1><span class="num" aria-hidden="true">04</span>PHP Examples and Use Cases</h1><p>Each program is shown with the output recorded from running it with the <code>php</code> command.</p></div></section><section class="band"><div class="wrap prose"><h2>1. Dynamic web pages</h2><p>The date() function formats a timestamp. Here a fixed timestamp keeps the output the same every run.</p><figure class="code"><figcaption>date.php</figcaption><pre tabindex="0" role="region" aria-label="date.php source"><code><span class="d"><span class="d">&lt;?php</span>
+<span class="d">$date</span> <span class="k">=</span> date<span class="k">(</span><span class="s">&#x27;Y-m-d&#x27;</span><span class="k">,</span> mktime<span class="k">(</span>0<span class="k">,</span> 0<span class="k">,</span> 0<span class="k">,</span> 11<span class="k">,</span> 15<span class="k">,</span> 2026<span class="k">)</span><span class="k">)</span><span class="k">;</span>
+<span class="k">echo</span> <span class="s">&quot;Today&#x27;s date is &quot;</span> <span class="k">.</span> <span class="d">$date</span><span class="k">;</span></span></code></pre><div class="out"><p>Output of <code>php date.php</code></p><pre tabindex="0" role="region" aria-label="Output of date.php"><code>Today&#x27;s date is 2026-11-15</code></pre></div></figure><h2>2. Form handling</h2><p>Always escape what a visitor types with htmlspecialchars() before you print it. The script fakes a POST so it can run in a terminal.</p><figure class="code"><figcaption>form.php</figcaption><pre tabindex="0" role="region" aria-label="form.php source"><code><span class="d"><span class="d">&lt;?php</span>
+<span class="d">$_SERVER</span><span class="k">[</span><span class="s">&quot;REQUEST_METHOD&quot;</span><span class="k">]</span> <span class="k">=</span> <span class="s">&quot;POST&quot;</span><span class="k">;</span>
+<span class="d">$_POST</span><span class="k">[</span><span class="s">&#x27;name&#x27;</span><span class="k">]</span> <span class="k">=</span> <span class="s">&quot;Ada &lt;b&gt;Lovelace&lt;/b&gt;&quot;</span><span class="k">;</span>
+<span class="k">if</span> <span class="k">(</span><span class="d">$_SERVER</span><span class="k">[</span><span class="s">&quot;REQUEST_METHOD&quot;</span><span class="k">]</span> <span class="k">==</span> <span class="s">&quot;POST&quot;</span><span class="k">)</span> <span class="k">{</span>
+    <span class="d">$name</span> <span class="k">=</span> htmlspecialchars<span class="k">(</span><span class="d">$_POST</span><span class="k">[</span><span class="s">&#x27;name&#x27;</span><span class="k">]</span><span class="k">)</span><span class="k">;</span>
+    <span class="k">echo</span> <span class="s">&quot;Hello, &quot;</span> <span class="k">.</span> <span class="d">$name</span><span class="k">;</span>
+<span class="k">}</span></span></code></pre><div class="out"><p>Output of <code>php form.php</code></p><pre tabindex="0" role="region" aria-label="Output of form.php"><code>Hello, Ada &amp;lt;b&amp;gt;Lovelace&amp;lt;/b&amp;gt;</code></pre></div></figure><h2>3. Loops, arrays and functions</h2><p>foreach walks an array, and a typed function returns a value.</p><figure class="code"><figcaption>loop.php</figcaption><pre tabindex="0" role="region" aria-label="loop.php source"><code><span class="d"><span class="d">&lt;?php</span>
+<span class="d">$languages</span> <span class="k">=</span> <span class="k">[</span><span class="s">&#x27;PHP&#x27;</span><span class="k">,</span> <span class="s">&#x27;Python&#x27;</span><span class="k">,</span> <span class="s">&#x27;Ruby&#x27;</span><span class="k">]</span><span class="k">;</span>
+<span class="k">foreach</span> <span class="k">(</span><span class="d">$languages</span> <span class="k">as</span> <span class="d">$i</span> <span class="k">=&gt;</span> <span class="d">$language</span><span class="k">)</span> <span class="k">{</span>
+    <span class="k">echo</span> <span class="k">(</span><span class="d">$i</span> <span class="k">+</span> 1<span class="k">)</span> <span class="k">.</span> <span class="s">&quot;. &quot;</span> <span class="k">.</span> strtoupper<span class="k">(</span><span class="d">$language</span><span class="k">)</span> <span class="k">.</span> <span class="s">&quot;\n&quot;</span><span class="k">;</span>
+<span class="k">}</span>
+<span class="k">function</span> square<span class="k">(</span>int <span class="d">$n</span><span class="k">)</span><span class="k">:</span> int <span class="k">{</span>
+    <span class="k">return</span> <span class="d">$n</span> <span class="k">*</span> <span class="d">$n</span><span class="k">;</span>
+<span class="k">}</span>
+<span class="k">echo</span> <span class="s">&quot;5 squared is &quot;</span> <span class="k">.</span> square<span class="k">(</span>5<span class="k">)</span> <span class="k">.</span> <span class="s">&quot;\n&quot;</span><span class="k">;</span></span></code></pre><div class="out"><p>Output of <code>php loop.php</code></p><pre tabindex="0" role="region" aria-label="Output of loop.php"><code>1. PHP
+2. PYTHON
+3. RUBY
+5 squared is 25</code></pre></div></figure></div></section>
+</main>
+<footer><div class="wrap"><p>Learn PHP. MIT License. <a href="https://github.com/SolutionsAsService/LearnPHP">Source on GitHub</a></p></div></footer>
+</body>
+</html>

@@ -18,7 +18,7 @@ git clone https://github.com/SolutionsAsService/LearnPHP
 cd LearnPHP
 ```
 
-See the README for how to run or use what is here.
+Run `python _src/build.py` and open `site/index.html`.
 
 ## Making a change
 
